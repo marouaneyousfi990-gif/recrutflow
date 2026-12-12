@@ -198,7 +198,7 @@
     </div>
   </section>
 
-  <!-- Formulaire Pilote -->
+  <!-- Formulaire Pilote (Envoi WhatsApp Direct — 0 blocage) -->
   <section id="pilote" class="py-20 px-4 relative">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-10">
@@ -208,9 +208,6 @@
       </div>
 
       <form id="contactForm" class="bg-white text-slate-900 p-7 md:p-10 rounded-3xl shadow-2xl space-y-5">
-        <!-- ⚠️ REMPLACEZ UNIQUEMENT LA VALEUR CI-DESSOUS PAR VOTRE ACCESS KEY WEB3FORMS -->
-        <input type="hidden" id="accessKey" value="METS_TON_CODE_WEB3FORMS_ICI">
-
         <div class="grid md:grid-cols-2 gap-5">
           <div>
             <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Nom & Fonction *</label>
@@ -233,11 +230,10 @@
           </div>
         </div>
 
-        <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 rounded-xl transition shadow-lg shadow-blue-600/30 text-base">
-          Recevoir mes 5 candidats pré-qualifiés →
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl transition shadow-lg shadow-emerald-600/30 text-base">
+          Envoyer ma demande sur WhatsApp →
         </button>
-
-        <div id="statusBox" class="hidden p-4 rounded-xl text-sm font-semibold text-center"></div>
+        <p class="text-center text-xs text-slate-500">Réponse immédiate de notre équipe sous 2 heures.</p>
       </form>
     </div>
   </section>
@@ -248,63 +244,17 @@
   </footer>
 
   <script>
-    const form = document.getElementById('contactForm');
-    const btn = document.getElementById('submitBtn');
-    const statusBox = document.getElementById('statusBox');
-
-    form.addEventListener('submit', async function(e) {
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      const key = document.getElementById('accessKey').value.trim();
+      // ⚠️ METS TON NUMERO WHATSAPP BUSINESS ICI (format 2126XXXXXXXX sans +)
+      const phone = "212619966699";
+      const nom = document.getElementById('nom').value;
+      const entreprise = document.getElementById('entreprise').value;
+      const tel = document.getElementById('tel').value;
+      const poste = document.getElementById('poste').value;
 
-      if (!key || key === "METS_TON_CODE_WEB3FORMS_ICI") {
-        statusBox.className = "p-4 rounded-xl text-sm font-semibold text-center bg-amber-100 text-amber-800";
-        statusBox.textContent = "Configuration requise : remplacez METS_TON_CODE_WEB3FORMS_ICI par votre clé Web3Forms dans le code.";
-        statusBox.classList.remove('hidden');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Envoi en cours...";
-      statusBox.classList.add('hidden');
-
-      const payload = {
-        access_key: key,
-        subject: "Nouveau Lead Pilote — RecrutFlow",
-        Nom_et_Fonction: document.getElementById('nom').value,
-        Entreprise: document.getElementById('entreprise').value,
-        Telephone: document.getElementById('tel').value,
-        Poste_et_Ville: document.getElementById('poste').value
-      };
-
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (data.success) {
-          statusBox.className = "p-4 rounded-xl text-sm font-bold text-center bg-emerald-100 text-emerald-800";
-          statusBox.textContent = "✅ Demande envoyée avec succès ! Notre équipe vous contacte sous 2h.";
-          statusBox.classList.remove('hidden');
-          form.reset();
-        } else {
-          statusBox.className = "p-4 rounded-xl text-sm font-semibold text-center bg-red-100 text-red-700";
-          statusBox.textContent = "❌ Erreur Web3Forms : " + (data.message || "Clé invalide.");
-          statusBox.classList.remove('hidden');
-        }
-      } catch (err) {
-        statusBox.className = "p-4 rounded-xl text-sm font-semibold text-center bg-red-100 text-red-700";
-        statusBox.textContent = "❌ Blocage réseau (vérifiez qu'aucun bloqueur de pub n'est actif).";
-        statusBox.classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Recevoir mes 5 candidats pré-qualifiés →";
-      }
+      const text = `Bonjour RecrutFlow, je souhaite lancer un test pilote gratuit :%0A• *Nom :* ${nom}%0A• *Entreprise :* ${entreprise}%0A• *Tél :* ${tel}%0A• *Besoin :* ${poste}`;
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
     });
   </script>
 </body>
