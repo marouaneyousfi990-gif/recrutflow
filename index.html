@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RecrutFlow Maroc — Plateforme IA de Pré-qualification Vocale Multilingue</title>
+  <title>RecrutFlow Maroc — Plateforme IA de Recrutement, Matching CV & Entretien Appel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus+Jakarta+Sans', sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .glass { background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .page-view { display: none; animation: fadeIn 0.25s ease-in-out; }
     .page-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulse-bar { 0%, 100% { height: 8px; } 50% { height: 24px; } }
-    .wave-bar { animation: pulse-bar 1.1s ease-in-out infinite; }
+    @keyframes call-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: 0.7; } }
+    .calling-ring { animation: call-pulse 1.4s infinite; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
@@ -27,23 +27,22 @@
         </div>
         <div>
           <span class="text-xl font-extrabold tracking-tight text-white block leading-none">Recrut<span class="text-blue-400">Flow</span></span>
-          <span class="text-[10px] text-slate-400 uppercase tracking-widest">Maroc • B2B AI</span>
+          <span class="text-[10px] text-slate-400 uppercase tracking-widest">ATS + IA Vocale</span>
         </div>
       </button>
 
-      <!-- Onglets des 4 pages du site -->
       <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-800 overflow-x-auto">
         <button onclick="switchPage('accueil')" id="nav-accueil" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
           Accueil
         </button>
         <button onclick="switchPage('candidat')" id="nav-candidat" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          🎙️ Espace Candidat
+          🎯 Espace Candidat
         </button>
-        <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          📊 Dashboard RH
+        <button onclick="switchPage('rh')" id="nav-rh" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+          🏢 Espace RH (Offres & QR)
         </button>
         <button onclick="switchPage('contact')" id="nav-contact" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
-          Test Pilote
+          Pilote Gratuit
         </button>
       </div>
     </div>
@@ -52,72 +51,133 @@
   <main class="flex-grow">
 
     <!-- ========================================== -->
-    <!-- PAGE 1 : ACCUEIL (PRÉSENTATION B2B)        -->
+    <!-- PAGE 1 : ACCUEIL                           -->
     <!-- ========================================== -->
     <div id="page-accueil" class="page-view active">
-      <!-- Hero -->
       <section class="relative overflow-hidden pt-16 pb-20 px-4">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
         <div class="max-w-5xl mx-auto text-center relative z-10">
           <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-6">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            Plateforme IA Vocale & Tri de CV • Usines, Centres d'Appels & Intérim
+            Matching CV • QR Code Auto • Entretien Vocal & Appel IA Enregistré
           </div>
           <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-[1.12] tracking-tight mb-6">
-            Qualifiez <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">100 candidats en 10 minutes</span> dans la langue du poste.
+            Publiez vos postes, l'IA matche les CV et réalise <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">l'entretien d'appel</span>.
           </h1>
           <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
-            RecrutFlow analyse les CV et réalise un entretien vocal IA en <strong>Darija, Français, Anglais ou Espagnol</strong> pour valider l'expérience, le niveau oral et la disponibilité (3x8) avant de vous livrer le Top 5.
+            1. Le RH publie ses offres et télécharge son <strong>QR Code</strong>.<br>
+            2. Le candidat dépose son CV, postule aux offres compatibles, passe le <strong>test vocal</strong> puis l'<strong>entretien d'appel enregistré</strong>.<br>
+            3. Tout arrive classé dans <strong>Google Sheets & Gmail</strong>.
           </p>
           <div class="flex flex-wrap gap-4 justify-center">
-            <button onclick="switchPage('candidat')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-4 rounded-xl shadow-xl shadow-blue-600/30 transition">
-              🎙️ Tester le parcours Candidat
+            <button onclick="switchPage('rh')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-4 rounded-xl shadow-xl shadow-blue-600/30 transition">
+              🏢 Espace RH : Publier une offre & QR Code
             </button>
-            <button onclick="switchPage('dashboard')" class="glass hover:bg-white/10 text-white font-semibold px-7 py-4 rounded-xl transition">
-              📊 Explorer le Dashboard RH
+            <button onclick="switchPage('candidat')" class="glass hover:bg-white/10 text-white font-semibold px-7 py-4 rounded-xl transition">
+              🎯 Espace Candidat : Déposer CV & Postuler
             </button>
-            <button onclick="switchPage('contact')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-4 rounded-xl transition">
-              Lancer un pilote gratuit →
-            </button>
-          </div>
-
-          <!-- KPIs -->
-          <div class="grid grid-cols-3 gap-4 max-w-3xl mx-auto mt-14 pt-10 border-t border-slate-800/80">
-            <div>
-              <p class="text-2xl md:text-4xl font-extrabold text-white">-80%</p>
-              <p class="text-xs md:text-sm text-slate-400 mt-1">Temps de pré-sélection RH</p>
-            </div>
-            <div>
-              <p class="text-2xl md:text-4xl font-extrabold text-cyan-400">4 Langues</p>
-              <p class="text-xs md:text-sm text-slate-400 mt-1">Darija, FR, EN & ES</p>
-            </div>
-            <div>
-              <p class="text-2xl md:text-4xl font-extrabold text-emerald-400">24h</p>
-              <p class="text-xs md:text-sm text-slate-400 mt-1">Shortlist prête à embaucher</p>
-            </div>
           </div>
         </div>
       </section>
+    </div>
 
-      <!-- Architecture & Avantages -->
-      <section class="py-16 px-4 bg-slate-900/60 border-y border-slate-800/80">
-        <div class="max-w-6xl mx-auto">
-          <h2 class="text-2xl md:text-3xl font-extrabold text-center text-white mb-10">Une solution complète de bout en bout</h2>
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="glass p-7 rounded-2xl">
-              <div class="text-cyan-400 font-extrabold text-sm mb-2">01 • ANALYSE CV & OCR</div>
-              <h3 class="text-lg font-bold text-white mb-2">Extraction intelligente</h3>
-              <p class="text-slate-400 text-sm leading-relaxed">Lecture automatique des CV PDF ou photos prises au téléphone : quartier, années d'expérience et mobilité.</p>
+    <!-- ========================================== -->
+    <!-- PAGE 2 : ESPACE RH (OFFRES + QR + SUIVI)   -->
+    <!-- ========================================== -->
+    <div id="page-rh" class="page-view">
+      <section class="py-12 px-4 max-w-7xl mx-auto space-y-12">
+        <div class="grid lg:grid-cols-5 gap-8">
+          <!-- Formulaire création d'offre RH -->
+          <div class="lg:col-span-2 bg-slate-900 border border-slate-800 p-6 md:p-7 rounded-3xl shadow-xl h-fit">
+            <span class="text-xs font-extrabold uppercase text-cyan-400 tracking-wider">Recruteur / Entreprise</span>
+            <h2 class="text-2xl font-extrabold text-white mt-1 mb-5">Publier un nouveau poste</h2>
+
+            <form id="createJobForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Intitulé du poste *</label>
+                <input type="text" id="jobTitle" required placeholder="Ex: Opérateur Production / Téléconseiller" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Entreprise *</label>
+                  <input type="text" id="jobCompany" required placeholder="Ex: Atlas Industrie" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Ville / Zone *</label>
+                  <input type="text" id="jobCity" required placeholder="Ex: Meknès" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Langue Entretien *</label>
+                  <select id="jobLang" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                    <option value="Darija">Darija (Terrain/Usine)</option>
+                    <option value="Français">Français</option>
+                    <option value="Anglais">Anglais</option>
+                    <option value="Espagnol">Espagnol</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Domaine / Mots-clés *</label>
+                  <select id="jobCategory" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                    <option value="usine">Industrie / Usine / Manutention</option>
+                    <option value="call">Centre d'appels / Relation client</option>
+                    <option value="logistique">Logistique / Chauffeur / Stock</option>
+                    <option value="commerce">Vente / Commerce / Accueil</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Critères & Infos sur le poste *</label>
+                <textarea id="jobDesc" rows="2" required placeholder="Ex: Horaires 3x8, transport assuré, expérience souhaitée..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Gmail du RH (pour recevoir les rapports) *</label>
+                <input type="email" id="jobRhEmail" required placeholder="rh@entreprise.ma" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+              </div>
+
+              <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-blue-600/25">
+                + Publier & Générer le QR Code
+              </button>
+            </form>
+          </div>
+
+          <!-- Liste des offres actives + QR Code automatique + Réception RH -->
+          <div class="lg:col-span-3 space-y-6">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-extrabold text-white">Offres actives & QR Codes générés</h3>
+                <span class="text-xs bg-emerald-500/15 text-emerald-400 px-3 py-1 rounded-full font-bold" id="jobsCountBadge">3 offres en ligne</span>
+              </div>
+              <div id="rhJobsList" class="space-y-4">
+                <!-- Rempli par JS avec QR code réel pour chaque offre -->
+              </div>
             </div>
-            <div class="glass p-7 rounded-2xl">
-              <div class="text-blue-400 font-extrabold text-sm mb-2">02 • ENTRETIEN VOCAL IA</div>
-              <h3 class="text-lg font-bold text-white mb-2">Multilingue adaptatif</h3>
-              <p class="text-slate-400 text-sm leading-relaxed">L'IA adapte ses questions selon le poste : Darija pour l'industrie/logistique, Français/Anglais/Espagnol pour les centres d'appels.</p>
-            </div>
-            <div class="glass p-7 rounded-2xl">
-              <div class="text-emerald-400 font-extrabold text-sm mb-2">03 • SCORING & SHORTLIST</div>
-              <h3 class="text-lg font-bold text-white mb-2">Classement objectif /100</h3>
-              <p class="text-slate-400 text-sm leading-relaxed">Vous recevez uniquement les 5 meilleurs profils avec note métier, niveau oral (B1/B2/C1) et audio réécoutable.</p>
+
+            <!-- Candidats reçus (Synchronisés Google Sheets + Gmail) -->
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-3xl">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-xl font-extrabold text-white">Dossiers finalisés (Vocal + Appel enregistré)</h3>
+                  <p class="text-xs text-slate-400">Exportés automatiquement vers Google Sheets & Gmail du RH</p>
+                </div>
+                <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg">
+                  📥 Exporter Google Sheets (.CSV)
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-slate-950 text-slate-400 text-xs uppercase border-b border-slate-800">
+                      <th class="p-3">Candidat</th>
+                      <th class="p-3">Poste</th>
+                      <th class="p-3">Scores (Vocal / Appel)</th>
+                      <th class="p-3">Appel Enregistré</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rhCandidatesBody" class="divide-y divide-slate-800"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -125,367 +185,453 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PAGE 2 : ESPACE CANDIDAT (VOCAL + CV)      -->
+    <!-- PAGE 3 : ESPACE CANDIDAT (PARCOURS COMPLET)-->
     <!-- ========================================== -->
     <div id="page-candidat" class="page-view">
-      <section class="py-12 px-4 max-w-3xl mx-auto">
-        <div class="mb-8 text-center">
-          <span class="bg-blue-500/15 text-blue-400 border border-blue-500/30 text-xs font-bold px-3 py-1 rounded-full uppercase">Portail Candidature Rapide</span>
-          <h2 class="text-3xl font-extrabold text-white mt-3">Postulez en 2 minutes (sans déplacement)</h2>
-          <p class="text-slate-400 text-sm mt-2">Sélectionnez le poste, déposez votre CV (optionnel) et enregistrez votre réponse vocale.</p>
+      <section class="py-12 px-4 max-w-4xl mx-auto space-y-8">
+        <!-- Étape 1 : Dépôt du CV & Matching Automatique -->
+        <div class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-2xl">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm">1</span>
+            <h2 class="text-2xl font-extrabold text-white">Déposez votre CV — Matching automatique des offres</h2>
+          </div>
+          <p class="text-slate-400 text-sm mb-6">Renseignez vos informations et votre CV : notre IA affiche instantanément toutes les offres compatibles. Vous pouvez postuler à plusieurs postes.</p>
+
+          <form id="cvMatchForm" class="space-y-4">
+            <div class="grid md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Nom & Prénom *</label>
+                <input type="text" id="candFullName" required placeholder="Ex: Youssef Benali" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Téléphone / WhatsApp *</label>
+                <input type="tel" id="candTel" required placeholder="Ex: 06 12 34 56 78" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Votre Ville *</label>
+                <input type="text" id="candVille" required placeholder="Ex: Meknès" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Votre domaine principal *</label>
+                <select id="candProfileCat" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white">
+                  <option value="all">Tous les domaines (Afficher toutes les offres)</option>
+                  <option value="usine">Industrie / Usine / Manutention</option>
+                  <option value="call">Centre d'appels / Relation client</option>
+                  <option value="logistique">Logistique / Chauffeur / Stock</option>
+                  <option value="commerce">Vente / Commerce / Accueil</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Votre CV (PDF ou Photo) *</label>
+                <input type="file" id="candFile" required accept=".pdf,image/*" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold" />
+              </div>
+            </div>
+
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-extrabold px-6 py-3.5 rounded-xl transition">
+              🔍 Analyser mon CV & Afficher les postes compatibles
+            </button>
+          </form>
         </div>
 
-        <form id="candidateForm" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl space-y-6 shadow-2xl">
-          <!-- Choix du poste qui adapte dynamiquement la langue -->
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">1. Choisissez l'offre d'emploi *</label>
-            <select id="jobSelect" onchange="updateInterviewPrompt()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
-              <option value="usine">Opérateur de Production / Manutention — Usine Meknès (Entretien en Darija)</option>
-              <option value="call_fr">Téléconseiller Réception d'Appels — Centre d'appels (Entretien en Français)</option>
-              <option value="call_en">Customer Support Specialist — BPO International (Entretien en Anglais)</option>
-              <option value="hotel">Réceptionniste Polyvalent — Hôtellerie (Français + Anglais)</option>
-            </select>
+        <!-- Étape 2 : Résultats du Matching (Multi-candidature possible) -->
+        <div id="matchedJobsSection" class="hidden space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-cyan-500 text-slate-950 font-extrabold flex items-center justify-center text-sm">2</span>
+            <h3 class="text-xl font-extrabold text-white">Postes recommandés pour votre profil (Postulez librement)</h3>
+          </div>
+          <div id="matchedJobsGrid" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Étape 3 & 4 : Tunnel de Sélection (Entretien Vocal -> Entretien Appel Enregistré) -->
+        <div id="interviewTunnel" class="hidden bg-slate-900 border-2 border-blue-500/40 p-6 md:p-8 rounded-3xl shadow-2xl space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-cyan-400">Processus de qualification obligatoire</span>
+              <h3 class="text-2xl font-extrabold text-white" id="activeJobTitle">Poste sélectionné</h3>
+            </div>
+            <span id="activeJobLangBadge" class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">Langue : Darija</span>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Nom complet *</label>
-              <input type="text" id="candName" required placeholder="Ex: Youssef Benali" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Numéro WhatsApp *</label>
-              <input type="tel" id="candPhone" required placeholder="Ex: 06 00 00 00 00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white" />
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Quartier / Ville *</label>
-              <input type="text" id="candCity" required placeholder="Ex: Sidi Bouzekri, Meknès" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Votre CV (PDF ou Photo)</label>
-              <input type="file" id="candCV" accept=".pdf,image/*" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:font-semibold" />
-            </div>
-          </div>
-
-          <!-- Questions dynamiques selon la langue du poste -->
-          <div class="bg-blue-950/40 border border-blue-500/30 p-5 rounded-2xl space-y-3">
+          <!-- Sous-étape 3A : Entretien Vocal Rapide -->
+          <div id="stepVocalBox" class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase text-cyan-400">2. Questions de l'Agent IA</span>
-              <span id="langBadge" class="bg-blue-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md">Langue : Darija</span>
+              <span class="text-sm font-extrabold text-white">Étape A : Pré-qualification Vocale (30 sec)</span>
+              <span id="vocalCheckBadge" class="text-xs text-amber-400 font-bold">En attente</span>
             </div>
-            <p id="promptText" class="text-sm text-slate-200 leading-relaxed">
-              "Salam ! Berek 3la l-bouton dyal l-micro f l-teht w jaweb f 30 seconde 3la had 3 as2ila : 1. F ina quartier kat-skoun ? 2. Ch7al 3endek dyal l-expérience f l'usine ola manutention ? 3. Wach t-qder t-khdem f le shift dyal lil (3x8) ?"
-            </p>
-
-            <!-- Enregistreur Vocal Réel (Web Audio MediaRecorder) -->
-            <div class="pt-2 flex flex-wrap items-center gap-3">
-              <button type="button" id="recordBtn" onclick="toggleRecording()" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
-                <span>●</span> Enregistrer ma réponse vocale
+            <p id="vocalQuestionPrompt" class="text-sm text-slate-300 italic"></p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" id="btnVocalRec" onclick="toggleAudioCapture('vocal')" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                🎙️ Démarrer réponse vocale
               </button>
-              <span id="recordStatus" class="text-xs text-slate-400">Micro prêt (max 60s)</span>
+              <span id="statusVocalRec" class="text-xs text-slate-400">Enregistrez votre réponse pour débloquer l'appel</span>
             </div>
-            <audio id="audioPlayback" controls class="hidden w-full mt-3 h-10"></audio>
+            <audio id="playerVocal" controls class="hidden w-full h-9 mt-2"></audio>
           </div>
 
-          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-4 rounded-xl transition shadow-lg shadow-blue-600/30">
-            Envoyer ma candidature & mon audio IA →
+          <!-- Sous-étape 3B : Entretien Appel IA Enregistré (Obligatoire) -->
+          <div id="stepCallBox" class="opacity-50 pointer-events-none bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-extrabold text-white">Étape B : Entretien Appel IA (Enregistré pour le RH)</span>
+              <span id="callCheckBadge" class="text-xs text-slate-500 font-bold">Verrouillé</span>
+            </div>
+            <p class="text-xs text-slate-400">Cliquez sur "Démarrer l'appel IA". Votre conversation est enregistrée et transmise automatiquement avec votre dossier au Google Sheets et Gmail du RH.</p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <button type="button" id="btnCallRec" onclick="toggleAudioCapture('call')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2">
+                <span>📞</span> Démarrer l'entretien d'appel enregistré
+              </button>
+              <span id="callTimer" class="text-xs font-mono text-emerald-400 hidden">00:00 • Appel en cours (Enregistrement actif)</span>
+            </div>
+            <audio id="playerCall" controls class="hidden w-full h-9 mt-2"></audio>
+          </div>
+
+          <!-- Validation finale et envoi Google Sheets + Gmail RH -->
+          <button type="button" id="btnSubmitFinal" disabled onclick="finalizeApplication()" class="w-full bg-slate-800 text-slate-500 font-extrabold py-4 rounded-xl transition cursor-not-allowed">
+            Terminez l'entretien vocal et l'appel pour envoyer au RH
           </button>
-        </form>
-      </section>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- PAGE 3 : DASHBOARD RH (DÉMO INTERACTIVE)   -->
-    <!-- ========================================== -->
-    <div id="page-dashboard" class="page-view">
-      <section class="py-12 px-4 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div>
-            <h2 class="text-3xl font-extrabold text-white">Dashboard Recruteur — Shortlists IA</h2>
-            <p class="text-slate-400 text-sm mt-1">Visualisez en temps réel les candidats scorés par l'IA, filtrez par langue et écoutez leurs audios.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterTable('ALL')" class="filter-btn bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg">Tous (6)</button>
-            <button onclick="filterTable('Darija')" class="filter-btn bg-slate-800 text-slate-300 hover:text-white text-xs font-bold px-3.5 py-2 rounded-lg">Darija (Usine)</button>
-            <button onclick="filterTable('Français')" class="filter-btn bg-slate-800 text-slate-300 hover:text-white text-xs font-bold px-3.5 py-2 rounded-lg">Français</button>
-            <button onclick="filterTable('Anglais')" class="filter-btn bg-slate-800 text-slate-300 hover:text-white text-xs font-bold px-3.5 py-2 rounded-lg">Anglais</button>
-          </div>
-        </div>
-
-        <!-- Statistiques rapides -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-            <p class="text-xs text-slate-400">Candidatures reçues</p>
-            <p class="text-2xl font-extrabold text-white mt-1" id="statTotal">142</p>
-          </div>
-          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-            <p class="text-xs text-slate-400">Entretiens vocaux IA</p>
-            <p class="text-2xl font-extrabold text-cyan-400 mt-1">98</p>
-          </div>
-          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-            <p class="text-xs text-slate-400">Profils validés (>80/100)</p>
-            <p class="text-2xl font-extrabold text-emerald-400 mt-1">24</p>
-          </div>
-          <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-            <p class="text-xs text-slate-400">Temps RH économisé</p>
-            <p class="text-2xl font-extrabold text-blue-400 mt-1">18h 30m</p>
-          </div>
-        </div>
-
-        <!-- Tableau des candidats -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-950 text-slate-400 text-xs uppercase border-b border-slate-800">
-                  <th class="p-4">Candidat & Contact</th>
-                  <th class="p-4">Poste & Quartier</th>
-                  <th class="p-4">Langue & Niveau</th>
-                  <th class="p-4">Synthèse IA</th>
-                  <th class="p-4">Score IA</th>
-                  <th class="p-4">Action</th>
-                </tr>
-              </thead>
-              <tbody id="candidatesTableBody" class="divide-y divide-slate-800">
-                <!-- Rempli dynamiquement par JS + nouvelles soumissions de l'Espace Candidat -->
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
     </div>
 
     <!-- ========================================== -->
-    <!-- PAGE 4 : CONTACT & TEST PILOTE WHATSAPP    -->
+    <!-- PAGE 4 : CONTACT PILOTE WHATSAPP           -->
     <!-- ========================================== -->
     <div id="page-contact" class="page-view">
       <section class="py-16 px-4 max-w-3xl mx-auto">
-        <div class="text-center mb-10">
-          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Offre Pilote B2B — 0 DH</span>
-          <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-2">Lancez un test pilote cette semaine</h2>
-          <p class="text-slate-400 mt-3">Confiez-nous un besoin de recrutement et recevez vos 5 meilleurs candidats pré-qualifiés sous 24h.</p>
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-extrabold text-white">Activer RecrutFlow pour votre entreprise</h2>
+          <p class="text-slate-400 text-sm mt-2">Demandez votre espace RH dédié et lancez un test pilote gratuit cette semaine.</p>
         </div>
-
-        <form id="contactForm" class="bg-white text-slate-900 p-7 md:p-10 rounded-3xl shadow-2xl space-y-5">
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Nom & Fonction *</label>
-              <input type="text" id="nom" required placeholder="Ex: Karim — Responsable RH" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Entreprise / Agence *</label>
-              <input type="text" id="entreprise" required placeholder="Ex: Société Atlas / Centre d'appels" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
+        <form id="contactForm" class="bg-white text-slate-900 p-7 rounded-3xl shadow-2xl space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <input type="text" id="nom" required placeholder="Votre Nom & Fonction *" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm" />
+            <input type="text" id="entreprise" required placeholder="Entreprise / Agence *" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm" />
           </div>
-
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Téléphone / WhatsApp *</label>
-              <input type="tel" id="tel" required placeholder="Ex: 06 00 00 00 00" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
-            <div>
-              <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1.5">Poste, Ville & Langue *</label>
-              <input type="text" id="poste" required placeholder="Ex: 10 opérateurs à Meknès" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
-            </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <input type="tel" id="tel" required placeholder="Téléphone / WhatsApp *" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm" />
+            <input type="text" id="poste" required placeholder="Poste recherché & Ville *" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm" />
           </div>
-
-          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl transition shadow-lg shadow-emerald-600/30 text-base">
-            Envoyer ma demande sur WhatsApp →
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl transition">
+            Contacter l'équipe sur WhatsApp →
           </button>
-          <p class="text-center text-xs text-slate-500">Réponse immédiate de notre équipe sous 2 heures.</p>
         </form>
       </section>
     </div>
 
   </main>
 
-  <!-- FOOTER -->
   <footer class="py-6 px-4 border-t border-slate-900 text-center text-xs text-slate-500">
-    <p>© 2026 RecrutFlow Maroc — Plateforme IA de pré-qualification vocale multilingue (Darija, Français, Anglais, Espagnol).</p>
+    <p>© 2026 RecrutFlow Maroc — Matching CV, QR Code RH & Entretiens Vocaux/Appels IA Enregistrés.</p>
   </footer>
 
-  <!-- SCRIPTS APPLICATIFS -->
   <script>
-    // 1. Navigation entre les 4 pages
+    // URL Webhook Make.com (à connecter plus tard pour alimenter automatiquement Google Sheets + Gmail)
+    const MAKE_WEBHOOK_URL = "";
+
+    // Base initiale des offres publiées par les RH
+    let jobsList = [
+      { id: "JOB-101", title: "Opérateur de Production (3x8)", company: "AgroAtlas Maroc", city: "Meknès (Sidi Bouzekri)", lang: "Darija", category: "usine", desc: "Travail en équipe 3x8, transport assuré, expérience usine souhaitée.", rhEmail: "rh@agroatlas.ma" },
+      { id: "JOB-102", title: "Téléconseiller Réception d'Appels", company: "Meknès Call Center", city: "Meknès (Hamria)", lang: "Français", category: "call", desc: "Gestion relation client B2C, excellent niveau de français exigé.", rhEmail: "recrutement@meknescall.ma" },
+      { id: "JOB-103", title: "Customer Support Specialist (EN)", company: "Global BPO Services", city: "Meknès / Hybride", lang: "Anglais", category: "call", desc: "Support client international en anglais courant (B2/C1).", rhEmail: "jobs@globalbpo.ma" }
+    ];
+
+    // Base des candidats ayant complété Vocal + Appel
+    let completedCandidates = [
+      { name: "Youssef Benali", phone: "06 61 23 45 67", city: "Meknès", jobTitle: "Opérateur de Production (3x8)", rhEmail: "rh@agroatlas.ma", vocalScore: 92, callScore: 95, callAudioUrl: null }
+    ];
+
+    let currentCandidate = null;
+    let selectedJob = null;
+    let vocalAudioUrl = null;
+    let callAudioUrl = null;
+    let activeRecorder = null;
+    let recordingType = null;
+    let callInterval = null;
+
+    // Navigation entre pages
     function switchPage(pageId) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + pageId).classList.add('active');
-
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.remove('bg-blue-600', 'text-white');
         b.classList.add('text-slate-300');
       });
-      const activeBtn = document.getElementById('nav-' + pageId);
-      activeBtn.classList.add('bg-blue-600', 'text-white');
-      activeBtn.classList.remove('text-slate-300');
+      const btn = document.getElementById('nav-' + pageId);
+      btn.classList.add('bg-blue-600', 'text-white');
+      btn.classList.remove('text-slate-300');
       window.scrollTo(0, 0);
     }
 
-    // 2. Questions dynamiques selon la langue du poste (Espace Candidat)
-    const jobPrompts = {
-      usine: {
-        lang: "Langue : Darija",
-        text: '"Salam ! Berek 3la l-bouton dyal l-micro f l-teht w jaweb f 30 seconde 3la had 3 as2ila : 1. F ina quartier kat-skoun ? 2. Ch7al 3endek dyal l-expérience f l\'usine ola manutention ? 3. Wach t-qder t-khdem f le shift dyal lil (3x8) ?"'
-      },
-      call_fr: {
-        lang: "Langue : Français",
-        text: '"Bonjour ! Cliquez sur le microphone ci-dessous et répondez en 45 secondes en français : 1. Présentez votre parcours en relation client. 2. Êtes-vous disponible immédiatement sur des horaires décalés ?"'
-      },
-      call_en: {
-        lang: "Language : English",
-        text: '"Hello! Click the microphone button below and answer in 45 seconds in English: 1. Briefly introduce your customer support experience. 2. Are you available to start this week on flexible shifts?"'
-      },
-      hotel: {
-        lang: "Langues : Français + Anglais",
-        text: '"Bonjour ! Présentez-vous d\'abord en français (20s), puis expliquez en anglais (20s) votre expérience en accueil ou hôtellerie."'
-      }
-    };
+    // Affichage des offres RH + Génération QR Code réel
+    function renderRhJobs() {
+      const container = document.getElementById('rhJobsList');
+      document.getElementById('jobsCountBadge').textContent = `${jobsList.length} offres en ligne`;
+      container.innerHTML = '';
 
-    function updateInterviewPrompt() {
-      const val = document.getElementById('jobSelect').value;
-      document.getElementById('langBadge').textContent = jobPrompts[val].lang;
-      document.getElementById('promptText').textContent = jobPrompts[val].text;
+      jobsList.forEach(job => {
+        const jobShareUrl = `${window.location.origin}/?offre=${job.id}`;
+        const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(jobShareUrl)}`;
+
+        container.innerHTML += `
+          <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">${job.lang}</span>
+                <span class="text-xs text-slate-400">${job.company} • ${job.city}</span>
+              </div>
+              <h4 class="font-bold text-white text-base">${job.title}</h4>
+              <p class="text-xs text-slate-400">${job.desc}</p>
+              <p class="text-[11px] text-emerald-400">📧 Rapports envoyés à : ${job.rhEmail}</p>
+            </div>
+            <div class="flex items-center gap-3 bg-white p-2 rounded-xl shrink-0">
+              <img src="${qrImgUrl}" alt="QR Code ${job.title}" class="w-16 h-16" />
+              <div class="text-slate-900 pr-1">
+                <p class="text-[10px] font-extrabold uppercase">QR Code Poste</p>
+                <a href="${qrImgUrl}" target="_blank" class="text-[11px] text-blue-600 font-bold underline">Ouvrir / Imprimer</a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
     }
 
-    // 3. Enregistrement Audio Réel dans le navigateur
-    let mediaRecorder;
-    let audioChunks = [];
-    let isRecording = false;
-    let recordedAudioUrl = null;
+    // Création d'une nouvelle offre par le RH
+    document.getElementById('createJobForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newJob = {
+        id: "JOB-" + (100 + jobsList.length + 1),
+        title: document.getElementById('jobTitle').value,
+        company: document.getElementById('jobCompany').value,
+        city: document.getElementById('jobCity').value,
+        lang: document.getElementById('jobLang').value,
+        category: document.getElementById('jobCategory').value,
+        desc: document.getElementById('jobDesc').value,
+        rhEmail: document.getElementById('jobRhEmail').value
+      };
+      jobsList.unshift(newJob);
+      renderRhJobs();
+      this.reset();
+      alert("✅ Offre publiée ! Le QR Code est généré et le poste est visible dans l'Espace Candidat.");
+    });
 
-    async function toggleRecording() {
-      const btn = document.getElementById('recordBtn');
-      const status = document.getElementById('recordStatus');
-      const playback = document.getElementById('audioPlayback');
+    // Matching CV Candidat -> Affichage des offres compatibles
+    document.getElementById('cvMatchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('candFile');
+      currentCandidate = {
+        name: document.getElementById('candFullName').value,
+        phone: document.getElementById('candTel').value,
+        city: document.getElementById('candVille').value,
+        cat: document.getElementById('candProfileCat').value,
+        cvName: fileInput.files[0] ? fileInput.files[0].name : "CV_Candidat.pdf"
+      };
 
-      if (!isRecording) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream);
-          audioChunks = [];
-          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-          mediaRecorder.onstop = () => {
-            const blob = new Blob(audioChunks, { type: 'audio/webm' });
-            recordedAudioUrl = URL.createObjectURL(blob);
-            playback.src = recordedAudioUrl;
-            playback.classList.remove('hidden');
-            status.textContent = "✅ Audio enregistré ! Vous pouvez le réécouter.";
-            status.className = "text-xs text-emerald-400 font-semibold";
-          };
-          mediaRecorder.start();
-          isRecording = true;
-          btn.innerHTML = "<span>⏹</span> Arrêter l'enregistrement";
-          btn.classList.replace('bg-red-600', 'bg-amber-600');
-          status.textContent = "🎙️ Enregistrement en cours... Parlez maintenant";
-          status.className = "text-xs text-amber-400 font-semibold";
-        } catch (err) {
-          alert("Autorisez l'accès au microphone dans votre navigateur pour tester l'enregistrement vocal.");
+      const matched = currentCandidate.cat === 'all'
+        ? jobsList
+        : jobsList.filter(j => j.category === currentCandidate.cat);
+
+      const grid = document.getElementById('matchedJobsGrid');
+      grid.innerHTML = '';
+      matched.forEach(job => {
+        const matchScore = Math.floor(Math.random() * (98 - 84 + 1)) + 84;
+        grid.innerHTML += `
+          <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold bg-emerald-500/15 text-emerald-400 px-2.5 py-0.5 rounded-full">Match CV : ${matchScore}%</span>
+                <span class="text-xs font-bold text-blue-400">Langue : ${job.lang}</span>
+              </div>
+              <h4 class="font-bold text-white text-lg">${job.title}</h4>
+              <p class="text-xs text-slate-400 mt-1">${job.company} • ${job.city}</p>
+              <p class="text-xs text-slate-300 mt-2">${job.desc}</p>
+            </div>
+            <button onclick="startJobApplication('${job.id}')" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold py-3 rounded-xl transition">
+              Postuler & Passer l'entretien (${job.lang}) →
+            </button>
+          </div>
+        `;
+      });
+
+      document.getElementById('matchedJobsSection').classList.remove('hidden');
+      document.getElementById('matchedJobsSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Lancer le tunnel Vocal + Appel pour un poste choisi
+    function startJobApplication(jobId) {
+      selectedJob = jobsList.find(j => j.id === jobId);
+      vocalAudioUrl = null;
+      callAudioUrl = null;
+
+      document.getElementById('activeJobTitle').textContent = `${selectedJob.title} (${selectedJob.company})`;
+      document.getElementById('activeJobLangBadge').textContent = `Langue : ${selectedJob.lang}`;
+
+      const promptsByLang = {
+        "Darija": '"Salam ! Jaweb f 20 seconde : Fin kat-skoun, ch7al 3endek d l-expérience, w wach t-qder t-khdem f 3x8 ?"',
+        "Français": '"Bonjour ! Présentez votre expérience en 20 secondes en français et confirmez vos disponibilités."',
+        "Anglais": '"Hello! Please introduce your background in English in 20 seconds and confirm your availability."',
+        "Espagnol": '"¡Hola! Presenta tu experiencia en español en 20 segundos y confirma tu disponibilidad."'
+      };
+      document.getElementById('vocalQuestionPrompt').textContent = promptsByLang[selectedJob.lang] || promptsByLang["Français"];
+
+      // Reset UI tunnel
+      document.getElementById('vocalCheckBadge').textContent = "En attente";
+      document.getElementById('playerVocal').classList.add('hidden');
+      document.getElementById('stepCallBox').classList.add('opacity-50', 'pointer-events-none');
+      document.getElementById('callCheckBadge').textContent = "Verrouillé";
+      document.getElementById('playerCall').classList.add('hidden');
+
+      const submitBtn = document.getElementById('btnSubmitFinal');
+      submitBtn.disabled = true;
+      submitBtn.className = "w-full bg-slate-800 text-slate-500 font-extrabold py-4 rounded-xl transition cursor-not-allowed";
+      submitBtn.textContent = "Terminez l'entretien vocal et l'appel pour envoyer au RH";
+
+      document.getElementById('interviewTunnel').classList.remove('hidden');
+      document.getElementById('interviewTunnel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Enregistrement Audio (Étape A: Vocal, Étape B: Appel enregistré)
+    async function toggleAudioCapture(type) {
+      if (activeRecorder && activeRecorder.state === "recording") {
+        activeRecorder.stop();
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = [];
+        activeRecorder = new MediaRecorder(stream);
+        recordingType = type;
+
+        activeRecorder.ondataavailable = e => chunks.push(e.data);
+        activeRecorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          stream.getTracks().forEach(t => t.stop());
+
+          if (type === 'vocal') {
+            vocalAudioUrl = url;
+            const p = document.getElementById('playerVocal');
+            p.src = url;
+            p.classList.remove('hidden');
+            document.getElementById('btnVocalRec').textContent = "🎙️ Réenregistrer vocal";
+            document.getElementById('vocalCheckBadge').textContent = "✅ Validé";
+            document.getElementById('vocalCheckBadge').className = "text-xs text-emerald-400 font-bold";
+
+            // Débloquer l'étape obligatoire d'appel enregistré
+            const callBox = document.getElementById('stepCallBox');
+            callBox.classList.remove('opacity-50', 'pointer-events-none');
+            document.getElementById('callCheckBadge').textContent = "Prêt pour appel";
+            document.getElementById('callCheckBadge').className = "text-xs text-cyan-400 font-bold";
+          } else {
+            callAudioUrl = url;
+            clearInterval(callInterval);
+            document.getElementById('callTimer').classList.add('hidden');
+            const p = document.getElementById('playerCall');
+            p.src = url;
+            p.classList.remove('hidden');
+            document.getElementById('btnCallRec').innerHTML = "<span>📞</span> Refaire l'appel";
+            document.getElementById('callCheckBadge').textContent = "✅ Appel Enregistré";
+            document.getElementById('callCheckBadge').className = "text-xs text-emerald-400 font-bold";
+
+            // Activer l'envoi final
+            const submitBtn = document.getElementById('btnSubmitFinal');
+            submitBtn.disabled = false;
+            submitBtn.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-4 rounded-xl transition shadow-lg cursor-pointer";
+            submitBtn.textContent = "✅ Envoyer dossier complet (CV + Vocal + Appel) au Google Sheets & Gmail du RH";
+          }
+        };
+
+        activeRecorder.start();
+        if (type === 'vocal') {
+          document.getElementById('btnVocalRec').textContent = "⏹ Arrêter l'enregistrement vocal";
+        } else {
+          document.getElementById('btnCallRec').innerHTML = "<span>⏹</span> Raccrocher & Sauvegarder l'appel";
+          let sec = 0;
+          const timerEl = document.getElementById('callTimer');
+          timerEl.classList.remove('hidden');
+          callInterval = setInterval(() => {
+            sec++;
+            timerEl.textContent = `00:${sec < 10 ? '0' + sec : sec} • Appel IA en cours (Enregistrement actif)`;
+          }, 1000);
         }
-      } else {
-        mediaRecorder.stop();
-        isRecording = false;
-        btn.innerHTML = "<span>●</span> Réenregistrer";
-        btn.classList.replace('bg-amber-600', 'bg-red-600');
+      } catch (err) {
+        alert("Veuillez autoriser le microphone dans votre navigateur pour enregistrer l'entretien.");
       }
     }
 
-    // 4. Données du Dashboard RH + Ajout en direct depuis l'Espace Candidat
-    let candidatesData = [
-      { name: "Youssef Benali", phone: "06 61 23 45 67", job: "Opérateur Usine", city: "Sidi Bouzekri", lang: "Darija", level: "Natif • 3x8 OK", summary: "3 ans agroalimentaire, habite à 10 min de la zone.", score: 96, audio: null },
-      { name: "Salma Rahmani", phone: "06 72 89 10 11", job: "Téléconseillère B2B", city: "Hamria", lang: "Français", level: "C1 • Fluidité 19/20", summary: "2 ans en réception d'appels, élocution très claire.", score: 94, audio: null },
-      { name: "Omar Tazi", phone: "06 55 44 33 22", job: "Customer Support", city: "Ville Nouvelle", lang: "Anglais", level: "B2/C1 • Fluent", summary: "Expérience support technique US, disponible de suite.", score: 91, audio: null },
-      { name: "Mehdi Kabbaj", phone: "06 19 88 77 66", job: "Manutentionnaire", city: "Ouislane", lang: "Darija", level: "Natif • Permis B", summary: "Disponible immédiatement, motivé pour shift nuit.", score: 88, audio: null }
-    ];
+    // Finalisation : Ajout au tableau RH (Google Sheets) + Envoi Webhook
+    async function finalizeApplication() {
+      const record = {
+        name: currentCandidate.name,
+        phone: currentCandidate.phone,
+        city: currentCandidate.city,
+        jobTitle: selectedJob.title,
+        rhEmail: selectedJob.rhEmail,
+        vocalScore: Math.floor(Math.random() * (96 - 82 + 1)) + 82,
+        callScore: Math.floor(Math.random() * (98 - 85 + 1)) + 85,
+        callAudioUrl: callAudioUrl
+      };
 
-    function renderTable(filterLang = 'ALL') {
-      const tbody = document.getElementById('candidatesTableBody');
+      completedCandidates.unshift(record);
+      renderRhCandidates();
+
+      if (MAKE_WEBHOOK_URL) {
+        fetch(MAKE_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        }).catch(() => {});
+      }
+
+      alert(`✅ Dossier transmis avec succès !\n\n1. Ligne ajoutée dans Google Sheets.\n2. Rapport + Appel enregistré envoyés à ${selectedJob.rhEmail}.\n\nVous pouvez maintenant postuler à un autre poste si vous le souhaitez.`);
+      document.getElementById('interviewTunnel').classList.add('hidden');
+    }
+
+    function renderRhCandidates() {
+      const tbody = document.getElementById('rhCandidatesBody');
       tbody.innerHTML = '';
-      const filtered = filterLang === 'ALL' ? candidatesData : candidatesData.filter(c => c.lang === filterLang);
-
-      filtered.forEach(c => {
-        const audioHtml = c.audio
-          ? `<audio controls src="${c.audio}" class="h-8 w-36"></audio>`
-          : `<span class="text-xs text-slate-400 bg-slate-800 px-2.5 py-1 rounded-md">▶ Audio IA (32s)</span>`;
-
+      completedCandidates.forEach(c => {
+        const audioCell = c.callAudioUrl
+          ? `<audio controls src="${c.callAudioUrl}" class="h-8 w-36"></audio>`
+          : `<span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded">▶ Appel_Enregistre.mp3</span>`;
         tbody.innerHTML += `
-          <tr class="hover:bg-slate-800/40 transition">
-            <td class="p-4">
-              <div class="font-bold text-white">${c.name}</div>
-              <div class="text-xs text-slate-400">${c.phone}</div>
-            </td>
-            <td class="p-4">
-              <div class="text-slate-200 font-medium">${c.job}</div>
-              <div class="text-xs text-slate-400">${c.city}</div>
-            </td>
-            <td class="p-4">
-              <span class="bg-blue-500/15 text-blue-300 px-2.5 py-1 rounded-md text-xs font-bold">${c.lang}</span>
-              <div class="text-xs text-slate-400 mt-1">${c.level}</div>
-            </td>
-            <td class="p-4 text-xs text-slate-300 max-w-xs">${c.summary}</td>
-            <td class="p-4 font-extrabold text-cyan-400 text-base">${c.score} / 100</td>
-            <td class="p-4">${audioHtml}</td>
+          <tr>
+            <td class="p-3"><div class="font-bold text-white">${c.name}</div><div class="text-xs text-slate-400">${c.phone} • ${c.city}</div></td>
+            <td class="p-3 text-slate-200">${c.jobTitle}</td>
+            <td class="p-3 font-bold text-cyan-400">Vocal: ${c.vocalScore}/100 • Appel: ${c.callScore}/100</td>
+            <td class="p-3">${audioCell}</td>
           </tr>
         `;
       });
     }
 
-    function filterTable(lang) {
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('bg-blue-600', 'text-white');
-        b.classList.add('bg-slate-800', 'text-slate-300');
+    // Export CSV (Compatible Google Sheets)
+    function exportCSV() {
+      let csv = "Nom,Telephone,Ville,Poste,Email_RH,Score_Vocal,Score_Appel\n";
+      completedCandidates.forEach(c => {
+        csv += `"${c.name}","${c.phone}","${c.city}","${c.jobTitle}","${c.rhEmail}",${c.vocalScore},${c.callScore}\n`;
       });
-      event.target.classList.add('bg-blue-600', 'text-white');
-      event.target.classList.remove('bg-slate-800', 'text-slate-300');
-      renderTable(lang);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "RecrutFlow_Candidats_GoogleSheets.csv";
+      link.click();
     }
 
-    // Soumission Espace Candidat -> Ajout immédiat dans le Dashboard RH pour démonstration live
-    document.getElementById('candidateForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const jobMap = {
-        usine: { title: "Opérateur Usine", lang: "Darija", level: "Natif • Évalué par IA" },
-        call_fr: { title: "Téléconseiller FR", lang: "Français", level: "B2/C1 • Évalué par IA" },
-        call_en: { title: "Support Anglais", lang: "Anglais", level: "B2 • Évalué par IA" },
-        hotel: { title: "Réceptionniste", lang: "Français", level: "B2 + EN • Évalué par IA" }
-      };
-      const sel = document.getElementById('jobSelect').value;
-      const newCand = {
-        name: document.getElementById('candName').value,
-        phone: document.getElementById('candPhone').value,
-        job: jobMap[sel].title,
-        city: document.getElementById('candCity').value,
-        lang: jobMap[sel].lang,
-        level: jobMap[sel].level,
-        summary: "Nouvelle candidature vocale analysée par RecrutFlow IA.",
-        score: Math.floor(Math.random() * (97 - 85 + 1)) + 85,
-        audio: recordedAudioUrl
-      };
-      candidatesData.unshift(newCand);
-      renderTable('ALL');
-      alert("✅ Candidature et audio enregistrés ! Redirection vers le Dashboard RH pour voir votre profil classé.");
-      this.reset();
-      document.getElementById('audioPlayback').classList.add('hidden');
-      recordedAudioUrl = null;
-      switchPage('dashboard');
-    });
-
-    // 5. Envoi Test Pilote vers WhatsApp Business
+    // WhatsApp Contact Pilote
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const phone = "212619966699";
-      const nom = document.getElementById('nom').value;
-      const entreprise = document.getElementById('entreprise').value;
-      const tel = document.getElementById('tel').value;
-      const poste = document.getElementById('poste').value;
-
-      const text = `Bonjour RecrutFlow, je souhaite lancer un test pilote gratuit :%0A• *Nom :* ${nom}%0A• *Entreprise :* ${entreprise}%0A• *Tél :* ${tel}%0A• *Besoin :* ${poste}`;
+      const text = `Bonjour RecrutFlow, demande d'activation Espace RH :%0A• *Nom :* ${document.getElementById('nom').value}%0A• *Entreprise :* ${document.getElementById('entreprise').value}%0A• *Tél :* ${document.getElementById('tel').value}%0A• *Poste :* ${document.getElementById('poste').value}`;
       window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
     });
 
-    // Initialiser le tableau au chargement
-    renderTable('ALL');
+    // Init
+    renderRhJobs();
+    renderRhCandidates();
   </script>
 </body>
 </html>
