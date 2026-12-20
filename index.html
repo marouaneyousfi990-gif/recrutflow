@@ -55,7 +55,7 @@
         <div class="max-w-5xl mx-auto text-center relative z-10">
           <div class="inline-flex items-center gap-2 bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-6">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            100% Automatisé • Comptes RH Privés • Multilingue (Darija, FR, EN, ES)
+            100% Automatisé • Essai Gratuit 7 Jours • Multilingue (Darija, FR, EN, ES)
           </div>
           <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-[1.12] tracking-tight mb-6">
             Recrutez en pilote automatique grâce à <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">l'IA Vocale</span>.
@@ -65,7 +65,7 @@
           </p>
           <div class="flex flex-wrap gap-4 justify-center">
             <button onclick="switchPage('rh')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-blue-600/30 transition">
-              🏢 Créer mon compte RH gratuit
+              🏢 Essai Gratuit 7 Jours (1 offre)
             </button>
             <button onclick="switchPage('candidat')" class="glass hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-xl transition">
               🎯 Voir les offres & Postuler
@@ -86,7 +86,7 @@
           <div class="text-center mb-6">
             <span class="text-xs font-extrabold uppercase text-cyan-400 tracking-wider">Accès Entreprise Sécurisé</span>
             <h2 class="text-2xl font-extrabold text-white mt-1" id="authTitle">Connexion Espace RH</h2>
-            <p class="text-xs text-slate-400 mt-1">Chaque recruteur dispose de son espace privé et isolé.</p>
+            <p class="text-xs text-slate-400 mt-1">Essai gratuit 7 jours inclus à l'inscription.</p>
           </div>
 
           <form id="authForm" class="space-y-4">
@@ -113,21 +113,36 @@
         </div>
 
         <!-- Dashboard Privé du RH (Affiché une fois connecté) -->
-        <div id="rhDashboardBox" class="hidden space-y-10">
-          <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/70 border border-slate-800 p-5 rounded-2xl">
+        <div id="rhDashboardBox" class="hidden space-y-8">
+
+          <!-- Barre de statut & Abonnement -->
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/80 border border-slate-800 p-5 rounded-2xl">
             <div>
-              <span class="text-xs font-bold uppercase text-emerald-400">● Session RH active</span>
-              <h2 class="text-xl font-extrabold text-white" id="loggedRhEmail">rh@entreprise.ma</h2>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase text-emerald-400">● Session RH active</span>
+                <span id="planBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Essai Gratuit • 7j restants
+                </span>
+              </div>
+              <h2 class="text-xl font-extrabold text-white mt-0.5" id="loggedRhEmail">rh@entreprise.ma</h2>
             </div>
-            <button onclick="logoutRh()" class="bg-slate-800 hover:bg-red-600/80 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-              Se déconnecter
-            </button>
+            <div class="flex items-center gap-2.5">
+              <button onclick="openPaywallModal()" id="upgradeHeaderBtn" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-90 text-slate-950 text-xs font-extrabold px-4 py-2 rounded-xl transition">
+                ⭐ Passer au Plan Pro (499 DH/mois)
+              </button>
+              <button onclick="logoutRh()" class="bg-slate-800 hover:bg-red-600/80 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                Déconnexion
+              </button>
+            </div>
           </div>
 
           <div class="grid lg:grid-cols-5 gap-8">
             <!-- Publier un poste -->
             <div class="lg:col-span-2 bg-slate-900 border border-slate-800 p-6 rounded-3xl h-fit">
-              <h3 class="text-xl font-extrabold text-white mb-4">+ Publier une nouvelle offre</h3>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-extrabold text-white">+ Publier une offre</h3>
+                <span id="jobQuotaText" class="text-xs text-slate-400 font-semibold">0 / 1 offre</span>
+              </div>
               <form id="createJobForm" class="space-y-3.5">
                 <input type="text" id="jobTitle" required placeholder="Titre du poste (ex: Opérateur 3x8) *" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
                 <div class="grid grid-cols-2 gap-3">
@@ -257,18 +272,51 @@
 
   </main>
 
+  <!-- MODAL PAYWALL (PASSER AU PLAN PRO 499 DH/MOIS) -->
+  <div id="paywallModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-500/40 max-w-lg w-full rounded-3xl p-7 shadow-2xl relative space-y-5">
+      <button onclick="closePaywallModal()" class="absolute top-4 right-5 text-slate-400 hover:text-white text-xl font-bold">×</button>
+      <div class="text-center">
+        <span class="bg-amber-500/20 text-amber-300 text-xs font-extrabold uppercase px-3 py-1 rounded-full">Passez au niveau supérieur</span>
+        <h3 class="text-2xl font-extrabold text-white mt-3">Plan Pro — 499 DH / mois</h3>
+        <p class="text-xs text-slate-400 mt-1">Débloquez tout RecrutFlow sans limite pour votre entreprise.</p>
+      </div>
+
+      <ul class="space-y-2.5 text-sm text-slate-200 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+        <li>✅ Offres d'emploi & QR Codes <strong>illimités</strong></li>
+        <li>✅ Candidats & entretiens IA vocaux <strong>illimités</strong></li>
+        <li>✅ Export Google Sheets & rapports PDF complets</li>
+        <li>✅ Support prioritaire dédié au Maroc</li>
+      </ul>
+
+      <div class="space-y-3">
+        <!-- Remplace le href par ton lien Lemon Squeezy / YouCan Pay une fois créé -->
+        <a href="https://lemonsqueezy.com" target="_blank" class="block w-full text-center bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-90 text-slate-950 font-extrabold py-3.5 rounded-xl transition">
+          💳 Payer par Carte Bancaire (Activation auto)
+        </a>
+
+        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1">
+          <p class="font-bold text-white">🏦 Ou par Virement Bancaire (Maroc — CIH / Attijariwafa) :</p>
+          <p>RIB : <span class="font-mono text-cyan-400">Remplacez-par-votre-RIB-ici</span></p>
+          <p class="text-[11px] text-slate-400">Indiquez votre email RH dans le motif du virement pour activation immédiate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="py-6 px-4 border-t border-slate-900 text-center text-xs text-slate-500">
     <p>© 2026 RecrutFlow Maroc — Plateforme SaaS RH Propulsée par Supabase & IA.</p>
   </footer>
 
   <script>
-    // CONNEXION SUPABASE RÉELLE
     const SUPABASE_URL = "https://oebpvozpdlzgsavsqgvg.supabase.co";
     const SUPABASE_KEY = "sb_publishable_agP5b-AWhWXnjN65fcUmWQ_TsO_EZ76";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let isSignUpMode = false;
     let currentUser = null;
+    let currentSub = { plan: 'trial', max_jobs: 1, expires_at: null };
+    let myRhJobsCount = 0;
     let currentCandidate = null;
     let selectedJob = null;
     let activeRecorder = null;
@@ -288,10 +336,17 @@
       if (pageId === 'rh') checkSession();
     }
 
+    function openPaywallModal() {
+      document.getElementById('paywallModal').classList.remove('hidden');
+    }
+    function closePaywallModal() {
+      document.getElementById('paywallModal').classList.add('hidden');
+    }
+
     function toggleAuthMode() {
       isSignUpMode = !isSignUpMode;
       document.getElementById('authTitle').textContent = isSignUpMode ? "Créer un compte RH" : "Connexion Espace RH";
-      document.getElementById('authSubmitBtn').textContent = isSignUpMode ? "Créer mon compte" : "Se connecter";
+      document.getElementById('authSubmitBtn').textContent = isSignUpMode ? "Créer mon compte (Essai 7j)" : "Se connecter";
       document.getElementById('authToggleBtn').textContent = isSignUpMode ? "Déjà un compte ? Se connecter" : "Pas encore de compte ? Créer un compte RH gratuit";
     }
 
@@ -322,6 +377,51 @@
       }
     });
 
+    async function loadSubscription() {
+      if (!currentUser) return;
+      let { data } = await sb.from('subscriptions').select('*').eq('rh_id', currentUser.id).single();
+
+      if (!data) {
+        // Créer automatiquement un essai gratuit de 7 jours à la 1ère connexion
+        const exp = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+        const insertRes = await sb.from('subscriptions').insert([{
+          rh_id: currentUser.id,
+          plan: 'trial',
+          max_jobs: 1,
+          max_candidates: 10,
+          expires_at: exp
+        }]).select().single();
+        data = insertRes.data || { plan: 'trial', max_jobs: 1, expires_at: exp };
+      }
+
+      currentSub = data;
+      const badge = document.getElementById('planBadge');
+      const upBtn = document.getElementById('upgradeHeaderBtn');
+
+      if (currentSub.plan === 'pro') {
+        badge.textContent = "Plan PRO Actif • Illimité";
+        badge.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        upBtn.classList.add('hidden');
+      } else {
+        const daysLeft = Math.max(0, Math.ceil((new Date(currentSub.expires_at) - new Date()) / (1000 * 60 * 60 * 24)));
+        badge.textContent = daysLeft > 0 ? `Essai Gratuit • ${daysLeft}j restants` : "Essai expiré";
+        badge.className = daysLeft > 0
+          ? "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30"
+          : "text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30";
+        upBtn.classList.remove('hidden');
+      }
+      updateQuotaUI();
+    }
+
+    function updateQuotaUI() {
+      const qText = document.getElementById('jobQuotaText');
+      if (currentSub.plan === 'pro') {
+        qText.textContent = `${myRhJobsCount} / ∞ offres`;
+      } else {
+        qText.textContent = `${myRhJobsCount} / ${currentSub.max_jobs} offre (Essai)`;
+      }
+    }
+
     async function checkSession() {
       const { data: { session } } = await sb.auth.getSession();
       if (session) {
@@ -329,8 +429,9 @@
         document.getElementById('rhAuthBox').classList.add('hidden');
         document.getElementById('rhDashboardBox').classList.remove('hidden');
         document.getElementById('loggedRhEmail').textContent = currentUser.email;
-        loadRhJobs();
-        loadRhCandidates();
+        await loadSubscription();
+        await loadRhJobs();
+        await loadRhCandidates();
       } else {
         currentUser = null;
         document.getElementById('rhAuthBox').classList.remove('hidden');
@@ -343,10 +444,17 @@
       checkSession();
     }
 
-    // PUBLICATION D'OFFRE DANS SUPABASE
+    // PUBLICATION D'OFFRE (AVEC VÉRIFICATION DU PAYWALL)
     document.getElementById('createJobForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentUser) return;
+
+      const isExpired = currentSub.plan !== 'pro' && new Date(currentSub.expires_at) < new Date();
+      if (currentSub.plan !== 'pro' && (myRhJobsCount >= currentSub.max_jobs || isExpired)) {
+        openPaywallModal();
+        return;
+      }
+
       const btn = document.getElementById('publishJobBtn');
       btn.textContent = "Publication...";
 
@@ -372,8 +480,10 @@
 
     async function loadRhJobs() {
       const { data, error } = await sb.from('jobs').select('*').eq('rh_id', currentUser.id).order('created_at', { ascending: false });
+      myRhJobsCount = (data || []).length;
+      updateQuotaUI();
       const box = document.getElementById('rhJobsList');
-      if (error || !data.length) {
+      if (error || !myRhJobsCount) {
         box.innerHTML = "<p>Aucune offre publiée pour le moment.</p>";
         return;
       }
@@ -422,7 +532,7 @@
       link.click();
     }
 
-    // CHARGEMENT DES OFFRES PUBLIQUES POUR LES CANDIDATS
+    // CHARGEMENT DES OFFRES PUBLIQUES
     async function loadPublicJobs(cat) {
       let query = sb.from('jobs').select('*').order('created_at', { ascending: false });
       if (cat && cat !== 'all') query = query.eq('category', cat);
